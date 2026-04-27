@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Snake & Ladder</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for a modern look -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="game-container">
+        <header>
+            <div class="logo-area">
+                <span class="logo-emoji">🎓</span>
+                <h1>Campus Snake & Ladder</h1>
+            </div>
+            <p class="subtitle">Your Journey to Graduation</p>
+            <div id="game-instructions" class="instruction-bar">
+                <span class="badge">Goal: Tile 100</span>
+                <span class="badge">Lose: ⚡ 0 or 😫 100</span>
+                <span class="badge">Ladders: Forward 📈</span>
+                <span class="badge">Snakes: Backward 📉</span>
+            </div>
+        </header>
+
+        <main>
+            <!-- Game Board Section -->
+            <div id="board-container">
+                <div id="board"></div>
+            </div>
+
+            <!-- UI Panel Section -->
+            <aside id="ui-panel">
+                <div class="stat-card">
+                    <h3>📊 Player Status</h3>
+                    <div class="stat-grid">
+                        <div class="stat-box">
+                            <span class="stat-label">📍 Position</span>
+                            <span id="current-position" class="stat-value">1</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-label">🎲 Dice</span>
+                            <span id="dice-result" class="stat-value">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <h3>🧠 Campus Life</h3>
+                    <div class="attribute">
+                        <div class="attribute-header">
+                            <label>⚡ Energy</label>
+                            <span><span id="energy-val">100</span>/100</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div id="energy-bar" class="progress-bar" style="width: 100%;"></div>
+                        </div>
+                    </div>
+                    <div class="attribute">
+                        <div class="attribute-header">
+                            <label>📚 Study</label>
+                            <span><span id="study-val">0</span>/100</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div id="study-bar" class="progress-bar study" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                    <div class="attribute">
+                        <div class="attribute-header">
+                            <label>😫 Stress</label>
+                            <span><span id="stress-val">0</span>/100</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div id="stress-bar" class="progress-bar stress" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="controls">
+                    <button id="roll-btn">🎲 Roll Dice</button>
+                </div>
+
+                <div id="event-log">
+                    <h3>📝 Event Log</h3>
+                    <div id="log-messages">
+                        <p>Welcome to Campus! Reach tile 100 to graduate.</p>
+                    </div>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <!-- Event Popup Overlay -->
+    <div id="popup-overlay" class="hidden">
+        <div id="event-popup">
+            <h2 id="popup-title">Event!</h2>
+            <div id="popup-emoji">🎓</div>
+            <p id="popup-message">Something happened!</p>
+            <p id="popup-effects"></p>
+            <button id="popup-close">Continue</button>
+        </div>
+    </div>
+
+    <!-- Final Result Screen -->
+    <div id="result-overlay" class="hidden">
+        <div id="result-screen">
+            <h1 id="result-title">Game Over</h1>
+            <div id="result-emoji">🏁</div>
+            <p id="result-message"></p>
+            <div id="score-details"></div>
+            <button id="restart-btn">🔄 Restart Journey</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
